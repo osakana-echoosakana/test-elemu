@@ -24,7 +24,7 @@ test('default consumption: consumers have watts, generators/meter do not', () =>
 });
 
 test('clock: advance applies speed and sub-steps are at most 60 s', () => {
-  const sys = new PowerSystem({ start: '2026-07-01T00:00:00', speed: 60 });
+  const sys = new PowerSystem({ start: '2026-07-01T00:00:00Z', speed: 60 });
   let calls = 0;
   sys.advance(10, () => { calls++; return []; }); // 10 real s x60 = 600 sim s
   assert.equal(sys.now.toISOString(), '2026-07-01T00:10:00.000Z');
